@@ -1,0 +1,29 @@
+# Vérifie que le projet démarre bien avec Docker
+name: Docker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  demarrage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Construire et démarrer
+        run: docker compose up --build --detach
+
+      - name: Vérifier que l'API et le site répondent
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:5000/categories > /dev/null
+          curl --fail --silent --show-error --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:5500/ > /dev/null
+
+      - name: Afficher les logs
+        if: always()
+        run: docker compose logs

@@ -1,0 +1,31 @@
+# Lance les tests du back-end à chaque pull request et à chaque envoi sur main
+name: Tests du back-end
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest      # une machine Linux neuve, fournie par GitHub
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests
+        run: python -m unittest -v
