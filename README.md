@@ -1,10 +1,13 @@
 # Accessi'Lieux
 **Projet tutoré : handicap, accessibilité, lieux**
 
-Application web qui répertorie des lieux accessibles aux personnes en situation de handicap, avec recherche et filtres par catégorie, ville et type de handicap.
+[English version](README.en.md)
+
+Accessi'Lieux est un site qui recense des lieux accessibles aux personnes en situation de handicap. On peut chercher par ville, catégorie et type de handicap : moteur, visuel, auditif ou cognitif. Pour chaque lieu, il affiche les critères d'accessibilité, par exemple une place de parking PMR ou une entrée de plain-pied. Les données viennent d'Acceslibre, une base publique. Les utilisateurs pourront proposer des corrections, que des modérateurs valideront.
 
 > Projet de groupe réalisé à 6 (voir l'équipe plus bas). Ce dépôt est une copie personnelle de Yanis Ameziane
-> pour travailler la partie DevOps : tests automatiques et Docker. La mise en ligne est l'étape suivante.
+> pour travailler la partie DevOps : tests automatiques et Docker. L'installation sur un serveur Linux
+> est dans un autre dépôt : [serveur-linux](https://github.com/yanis-ameziane/serveur-linux).
 
 ## Comment ça marche
 ```mermaid
